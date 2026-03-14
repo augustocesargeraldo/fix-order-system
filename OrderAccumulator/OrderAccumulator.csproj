@@ -10,6 +10,7 @@
     <PackageReference Include="QuickFIXn.Core" Version="1.14.0" />
     <PackageReference Include="QuickFIXn.FIX44" Version="1.14.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.5" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="10.1.5" />
     <None Update="Fix\*.cfg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

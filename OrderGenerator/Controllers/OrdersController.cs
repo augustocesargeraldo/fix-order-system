@@ -1,16 +1,34 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OrderGenerator.Models;
+using OrderGenerator.Requests;
 using OrderGenerator.Services;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace OrderGenerator.Controllers;
 
+/// <summary>
+/// Controller to manage orders.
+/// </summary>
 [ApiController]
 [Route("orders")]
+[SwaggerTag("Operations related to sending and managing orders")]
 public class OrdersController(IFixClientService fixService) : ControllerBase
 {
+    /// <summary>
+    /// Send a new order to the FIX server.
+    /// </summary>
+    /// <param name="request">Order details</param>
+    /// <returns>Confirmation of the submitted order</returns>
+    /// <response code="200">Order sent successfully</response>
+    /// <response code="400">Invalid request data</response>
+    /// <response code="500">Server error while processing the order</response>
     [HttpPost]
-    public IActionResult SendOrder([FromBody] OrderRequest request)
+    [SwaggerOperation(Summary = "Send new order", Description = "Sends a new buy or sell order to the FIX server. The order is validated before sending.")]
+    [ProducesResponseType(typeof(object), 200)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(500)]
+    public IActionResult SendOrder(OrderRequest request)
     {
+        // FluentValidation auto-validation will handle invalid models and return 400.
         fixService.SendOrder(
             request.Symbol,
             request.Quantity,
@@ -18,6 +36,13 @@ public class OrdersController(IFixClientService fixService) : ControllerBase
             request.Side.ToString()
         );
 
-        return Ok("Order sent");
+        return Ok(new
+        {
+            message = "Order sent successfully",
+            symbol = request.Symbol,
+            quantity = request.Quantity,
+            price = request.Price,
+            side = request.Side.ToString()
+        });
     }
 }

@@ -5,10 +5,16 @@ using QuickFix.Store;
 
 namespace OrderAccumulator.Fix;
 
+/// <summary>
+/// Hosted service that starts the QuickFIX acceptor using settings file Fix/Acceptor.cfg.
+/// </summary>
 public class FixAcceptorHostedService(FixSessionManager sessionManager, OrderService orderService) : IHostedService
 {
     private ThreadedSocketAcceptor? _acceptor;
 
+    /// <summary>
+    /// Starts the FIX acceptor.
+    /// </summary>
     public Task StartAsync(CancellationToken cancellationToken)
     {
         var settings = new SessionSettings("Fix/Acceptor.cfg");
@@ -29,6 +35,9 @@ public class FixAcceptorHostedService(FixSessionManager sessionManager, OrderSer
         return Task.CompletedTask;
     }
 
+    /// <summary>
+    /// Stops the FIX acceptor.
+    /// </summary>
     public Task StopAsync(CancellationToken cancellationToken)
     {
         _acceptor?.Stop();
