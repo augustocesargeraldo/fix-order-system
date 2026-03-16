@@ -28,7 +28,7 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 builder.Services.AddSingleton<FixSessionManager>();
-builder.Services.AddSingleton<OrderService>();
+builder.Services.AddSingleton<IExposureService, ExposureService>();
 
 builder.Services.AddHostedService<FixAcceptorHostedService>();
 

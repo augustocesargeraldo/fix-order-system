@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OrderGenerator.Fix;
 using OrderGenerator.Requests;
-using OrderGenerator.Services;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace OrderGenerator.Controllers;
@@ -11,7 +11,7 @@ namespace OrderGenerator.Controllers;
 [ApiController]
 [Route("orders")]
 [SwaggerTag("Operations related to sending and managing orders")]
-public class OrdersController(IFixClientService fixService) : ControllerBase
+public class OrdersController(IFixSenderService fixSenderService) : ControllerBase
 {
     /// <summary>
     /// Send a new order to the FIX server.
@@ -29,12 +29,19 @@ public class OrdersController(IFixClientService fixService) : ControllerBase
     public IActionResult SendOrder(OrderRequest request)
     {
         // FluentValidation auto-validation will handle invalid models and return 400.
-        fixService.SendOrder(
-            request.Symbol,
-            request.Quantity,
-            request.Price,
-            request.Side.ToString()
-        );
+        try
+        {
+            fixSenderService.SendOrder(
+                request.Symbol,
+                request.Quantity,
+                request.Price,
+                request.Side
+            );            
+        }
+        catch (InvalidOperationException ex)
+        {
+            return StatusCode(503, ex.Message);
+        }
 
         return Ok(new
         {

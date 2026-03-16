@@ -8,7 +8,7 @@ namespace OrderAccumulator.Controllers;
 [ApiController]
 [Route("exposures")]
 [SwaggerTag("Operations to read accumulated exposures")]
-public class ExposureController(OrderService orderService) : ControllerBase
+public class ExposureController(IExposureService exposureService) : ControllerBase
 {
     /// <summary>
     /// Returns all exposures as a dictionary { symbol: exposure }.
@@ -18,7 +18,7 @@ public class ExposureController(OrderService orderService) : ControllerBase
     [ProducesResponseType(typeof(AllExposuresResponse), 200)]
     public IActionResult GetAll()
     {
-        return Ok(new AllExposuresResponse { Exposures = orderService.GetAll() });
+        return Ok(new AllExposuresResponse { Exposures = exposureService.GetAllExposures() });
     }
 
     /// <summary>
@@ -29,7 +29,7 @@ public class ExposureController(OrderService orderService) : ControllerBase
     [ProducesResponseType(typeof(ExposureResponse), 200)]
     public IActionResult Get(string symbol)
     {
-        var exposure = orderService.GetExposure(symbol);
+        var exposure = exposureService.GetExposure(symbol);
 
         return Ok(new ExposureResponse
         {

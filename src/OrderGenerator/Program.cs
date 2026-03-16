@@ -3,7 +3,6 @@ using FluentValidation.AspNetCore;
 using Microsoft.OpenApi;
 using OrderGenerator.Fix;
 using OrderGenerator.Requests;
-using OrderGenerator.Services;
 using System.Reflection;
 using System.Text.Json.Serialization;
 
@@ -12,7 +11,6 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers()
     .AddJsonOptions(o =>
     {
-        // Ensure enums are serialized/deserialized as strings globally
         o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
     });
 
@@ -41,7 +39,7 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 builder.Services.AddSingleton<FixSessionManager>();
-builder.Services.AddSingleton<IFixClientService, FixClientService>();
+builder.Services.AddSingleton<IFixSenderService, FixSenderService>();
 
 builder.Services.AddHostedService<FixInitiatorHostedService>();
 
