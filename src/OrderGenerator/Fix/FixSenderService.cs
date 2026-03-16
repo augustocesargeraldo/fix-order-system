@@ -30,7 +30,7 @@ public class FixSenderService(FixSessionManager fixSessionManager) : IFixSenderS
 
         var order = new NewOrderSingle(
             new ClOrdID(Guid.NewGuid().ToString()),
-            new Symbol(symbol),
+            new Symbol(symbol.ToUpper()),
             new Side(fixSide),
             new TransactTime(DateTime.UtcNow),
             new OrdType(OrdType.LIMIT)

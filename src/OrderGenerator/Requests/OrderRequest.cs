@@ -71,7 +71,7 @@ public class OrderRequestValidator : AbstractValidator<OrderRequest>
     {
         RuleFor(x => x.Symbol)
             .NotEmpty().WithMessage("Symbol is required.")
-            .Must(symbol => AllowedSymbols.Contains(symbol))
+            .Must(symbol => AllowedSymbols.Any(s => s.Equals(symbol, StringComparison.OrdinalIgnoreCase)))
             .WithMessage("Symbol must be one of: PETR4, VALE3, VIIA4.");
 
         RuleFor(x => x.Quantity)

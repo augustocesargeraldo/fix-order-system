@@ -14,7 +14,7 @@ namespace OrderAccumulator.Services;
 /// </summary>
 public class ExposureService : IExposureService
 {
-    private readonly ConcurrentDictionary<string, decimal> _exposures = new();
+    private readonly ConcurrentDictionary<string, decimal> _exposures = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Updates the exposure for a given symbol based on the order details.
@@ -26,7 +26,7 @@ public class ExposureService : IExposureService
         var signedValue = isBuy ? value : -value;
 
         _exposures.AddOrUpdate(
-            symbol,
+            symbol.ToUpper(),
             signedValue,
             (_, current) => current + signedValue
         );
